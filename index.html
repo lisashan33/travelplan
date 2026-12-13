@@ -1472,9 +1472,9 @@
         });
         d.events = sortEventsByTimeAsc(d.events);
       });
-      if (!Array.isArray(state.todos)) state.todos = INITIAL_TODOS;
-      if (!Array.isArray(state.shoppingList)) state.shoppingList = INITIAL_SHOPPING;
-      if (!Array.isArray(state.expenses)) state.expenses = INITIAL_EXPENSES;
+      if (!Array.isArray(state.todos)) state.todos = IArray.isArray(parsed.todos) ? parsed.todos : (Array.isArray(state.todos) ? state.todos : INITIAL_TODOS);
+      if (!Array.isArray(state.shoppingList)) state.shoppingList = Array.isArray(parsed.shoppingList) ? parsed.shoppingList : (Array.isArray(state.shoppingList) ? state.shoppingList : INITIAL_SHOPPING);
+      if (!Array.isArray(state.expenses)) state.expenses = Array.isArray(parsed.expenses) ? parsed.expenses : (Array.isArray(state.expenses) ? state.expenses : INITIAL_EXPENSES);;
       state.weatherCities = normalizeWeatherCities(state.weatherCities);
     }
 
@@ -1838,7 +1838,9 @@
       `).join('');
 
       const now = new Date();
-      hintEl.textContent = `即時更新 ${now.getHours()}:${now.getMinutes()}`;
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      hintEl.textContent = `即時更新 ${hh}:${mm}`;
     }
 
     function selectWeatherCity(city) {
